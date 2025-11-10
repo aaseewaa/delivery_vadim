@@ -1,0 +1,42 @@
+    @model MyMvcApp.Models.Order
+
+    @{
+        ViewData["Title"] = "Добавить товар";
+    }
+
+<h1>Create</h1>
+<div class="container mt-4">
+  <div class="card" style="border-radius:18px; box-shadow:0 6px 18px rgba(0,0,0,.08);">
+    <div class="card-body">
+      <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+      <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+          <label asp-for="UserId" class="form-label">Пользователь</label>
+          <select asp-for="UserId" class="form-select"
+                  asp-items="@(ViewData["UserId"] as SelectList)"></select>
+          <span asp-validation-for="UserId" class="text-danger"></span>
+        </div>
+        @if (ViewData["AddressId"] != null)
+        {
+          <div class="mb-3">
+            <label asp-for="AddressId" class="form-label">Адрес</label>
+            <select asp-for="AddressId" class="form-select"
+                    asp-items="@(ViewData["AddressId"] as SelectList)"></select>
+            <span asp-validation-for="AddressId" class="text-danger"></span>
+          </div>
+        }
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Отмена</a>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
